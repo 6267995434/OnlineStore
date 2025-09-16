@@ -12,12 +12,19 @@ import java.util.List;
 	@Repository
 	public interface ProductRepository extends JpaRepository<Product, Long> {
 	    
-	    @Query("SELECT p FROM Product p WHERE p.category.name = :categoryName")
-	    List<Product> findByCategoryName(@Param("categoryName") String categoryName);
+		@Query(value = "SELECT p.id, p.name, p.price, p.quantity, p.category_id, c.name AS category_name " +
+	               "FROM product p JOIN category c ON p.category_id = c.id " +
+	               "WHERE c.name = :categoryName",
+	       nativeQuery = true)
+		List<Product> findByCategoryName(@Param("categoryName") String categoryName);
 	    
 	    List<Product> findByQuantityLessThan(int quantity);
 	    
 	    @Query("SELECT p FROM Product p WHERE p.name LIKE %:name%")
 	    List<Product> findByNameContaining(@Param("name") String name);
 	}
+	
+	
+	
+
 
